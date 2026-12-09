@@ -868,6 +868,7 @@ class WebServer {
                             file = req.files['file'];
                         if (file && file['path']) {
                             if (file['type'] === 'application/sql' || file['type'] === 'application/octet-stream') {
+                                //console.log(file['path']);
                                 await dbc.restoreDatabaseBackup(file['path'], req.query['password']);
                                 fs.unlinkSync(file['path']);
                                 response = 'Restored';

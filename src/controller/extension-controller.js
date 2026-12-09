@@ -77,7 +77,8 @@ class ExtensionController {
                     },
                     {
                         "name": "client-extension",
-                        "dataType": "text"
+                        "dataType": "text",
+                        "length": 16777215
                     },
                     {
                         "name": "configuration",

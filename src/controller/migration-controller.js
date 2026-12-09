@@ -324,6 +324,8 @@ class MigrationController {
                             }
                         }
                         break;
+                    case '0.7.13-beta':
+                        await knex.raw('ALTER TABLE `_extension` CHANGE COLUMN `client-extension` `client-extension` MEDIUMTEXT NULL DEFAULT NULL;');
                     default:
                 }
 

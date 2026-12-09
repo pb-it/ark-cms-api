@@ -119,7 +119,10 @@ class DatabaseController {
                 cmd += ' --port=' + this._settings['connection']['port'];
             if (bRemote)
                 cmd += ' --protocol=tcp';
-            cmd += ' --verbose --user=' + this._settings['connection']['user'];
+            const bVerbose = false;
+            if (bVerbose)
+                cmd += ' --verbose';
+            cmd += ' --user=' + this._settings['connection']['user'];
             if (!password)
                 password = this._settings['connection']['password'];
             if (password)
@@ -127,7 +130,14 @@ class DatabaseController {
             cmd += '< ' + file;
             // --comments
             Logger.info("[App] Restoring Database");
-            await common.exec(cmd);
+            const bExec = true;
+            if (bExec)
+                await common.exec(cmd);
+            else {
+                var result = require('child_process').spawnSync('mysql', ['--verbose', '--user=root', '<', '/tmp/AreSdp8tEJRUt2rO7pMXiaqY.sql']);
+                //var result = require('child_process').spawnSync('mysql', ['--verbose', '--user=root', '<', '/tmp/AreSdp8tEJRUt2rO7pMXiaqY.sql'], { stdio: 'inherit'});
+                console.log(result.stdout);
+            }
         } else
             throw new Error('By now backup/restore API is only supports MySQL databases!');
         return Promise.resolve();
